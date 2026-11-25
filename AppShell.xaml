@@ -1,0 +1,11 @@
+<Shell
+    x:Class="Inventarios.AppShell"
+    xmlns:local="clr-namespace:Inventarios"
+    Title="Inventarios">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>
