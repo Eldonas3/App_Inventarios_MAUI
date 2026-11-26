@@ -7,6 +7,6 @@ public class Movimiento
     public Activo? Activo {get; set;}
     public TipoMovimiento Tipo {get; set;}
     public DateTime Fecha {get; set;} = DateTime.Now;
-    public Usuario? RegistradooPor {get; set;}
+    public Usuario? RegistradoPor {get; set;}
     public Usuario? AutorizadoPor {get; set;}
 }
