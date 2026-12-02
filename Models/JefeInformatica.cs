@@ -1,29 +1,38 @@
 using Inventarios.Models.Enums;
+using Inventarios.Models.Interfaces;
+
 namespace Inventarios.Models;
 
-public class JefeInformatica : EmpleadoInformatica
+public class JefeInformatica : EmpleadoInformatica, IAutorizadorSolicitudes
 {
     public bool AutorizarEntrada(Solicitud solicitud) => Autorizar(solicitud);
 
     public bool AutorizarBaja(Solicitud solicitud) => Autorizar(solicitud);
 
-    //El jefe de info autoriza o rechaza las solicitudes
-    private bool Autorizar(Solicitud solicitud)
+    private static bool Autorizar(Solicitud solicitud)
     {
-        // si la solicitud no esta pendiente se rechaza
-        if (solicitud.Estado != EstadoSolicitud.Pendiente) return  false;
+        ArgumentNullException.ThrowIfNull(solicitud);
+        if (solicitud.Estado != EstadoSolicitud.Pendiente) return false;
+
         solicitud.Estado = EstadoSolicitud.Autorizada;
+        solicitud.MotivoRechazo = null;
         return true;
     }
 
     public void RechazarSolicitud(Solicitud solicitud, string motivo)
     {
+        ArgumentNullException.ThrowIfNull(solicitud);
+        if (solicitud.Estado != EstadoSolicitud.Pendiente)
+            throw new InvalidOperationException("Solo se pueden rechazar solicitudes pendientes");
+        if (string.IsNullOrWhiteSpace(motivo))
+            throw new ArgumentException("El motivo de rechazo no puede estar vacío", nameof(motivo));
+
         solicitud.Estado = EstadoSolicitud.Rechazada;
-        solicitud.MotivoRechazo = motivo;
+        solicitud.MotivoRechazo = motivo.Trim();
     }
 
     public override string ObtenerRol()
     {
-        return "Jefe de innformática";
+        return "Jefe de Informática";
     }
 }

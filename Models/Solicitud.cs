@@ -12,7 +12,9 @@ public class Solicitud
     public  List<Activo> ActivosNuevos {get; set;} = new();
     //El estado poor defecto es pendiente
     public EstadoSolicitud Estado {get; set;} = EstadoSolicitud.Pendiente;
+    public TipoSolicitud Tipo {get; set;} = TipoSolicitud.Ingreso;
     public DateTime FechaSolicitud {get; set;} = DateTime.Now;
+    public string? Motivo {get; set;}
     public string? MotivoRechazo {get; set;}
 
     //Con  esta funcion realizamos una solicitud de ingreso de activos

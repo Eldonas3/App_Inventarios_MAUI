@@ -39,8 +39,8 @@ public abstract class Activo
         //Se toma la fecha de hoy y aprovechando que la fecha de adquisicion es DateTime
         //se resta, se trransforma a días y se divide por los días del año
         double anios = (DateTime.Today - FechaDeAdquisicion).Days / 365.0;
-        //regresamos el 10% anual
-        return Math.Max(0m, 1m - (decimal)anios) * 0.10m;
+        //regresamos el valor restante con una depreciación del 10% anual
+        return Math.Max(0m, 1m - (decimal)anios * 0.10m);
     }
 
     public override string ToString()

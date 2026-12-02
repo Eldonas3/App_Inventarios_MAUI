@@ -19,6 +19,7 @@ public abstract class Usuario
     }
 
     public string PassWordHash {get; set;} = string.Empty;
+    public bool Activo {get; set;} = true;
     //el set del estatus del login no debe ser accedido por todos
     public bool LoginStatus {get; protected set;}
 

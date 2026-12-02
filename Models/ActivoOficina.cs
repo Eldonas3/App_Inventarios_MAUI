@@ -12,9 +12,9 @@ public class ActivoOficina : Activo
     public string? Material {get; set;}
     
     //cuando se use el set se llama a validar dimensión
-    public double Alto {get => -_alto; set => _alto =  ValidarDimension(value);} 
-    public double Ancho {get => -_ancho; set => _ancho =  ValidarDimension(value);} 
-    public double Largo {get => -_largo; set => _largo =  ValidarDimension(value);} 
+    public double Alto {get => _alto; set => _alto = ValidarDimension(value);}
+    public double Ancho {get => _ancho; set => _ancho = ValidarDimension(value);}
+    public double Largo {get => _largo; set => _largo = ValidarDimension(value);}
 
     //Con este metodo nos aseguramos que no intriduzcan un valor negativo
     private static double ValidarDimension(double v) =>
@@ -22,6 +22,6 @@ public class ActivoOficina : Activo
 
     public override string ObtenerResumen()
     {
-        return $"{TipoActivo} {Nombre} | Material: {Material}  | {Largo}x{Ancho}x{Alto} m";
+        return $"{TipoActivo} {Nombre} | Material: {Material} | {Largo}x{Ancho}x{Alto} cm";
     }
 }
