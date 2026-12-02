@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Inventarios.Views.Tabs.SolicitudesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Inventarios.Models"
+    xmlns:vm="clr-namespace:Inventarios.ViewModels"
+    xmlns:converters="clr-namespace:Inventarios.Converters"
+    x:Name="Pagina"
+    x:DataType="vm:SolicitudesViewModel"
+    Title="Solicitudes">
+    <ContentPage.Resources>
+        <converters:EstadoColorConverter x:Key="ColorEstado" />
+        <converters:EstadoTextoColorConverter x:Key="ColorTextoEstado" />
+        <converters:EstadoPendienteConverter x:Key="EsPendiente" />
+        <converters:AllTrueConverter x:Key="TodosVerdaderos" />
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,*">
+        <VerticalStackLayout Padding="20,16" Spacing="6">
+            <Label Text="Bandeja de solicitudes" Style="{StaticResource TituloPantalla}" />
+            <Label Text="{Binding Pendientes, StringFormat='{0} pendientes'}" Style="{StaticResource TextoSecundario}" />
+            <Label Text="{Binding MensajeEstado}" Style="{StaticResource TextoSecundario}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Solicitudes}" SelectionMode="None" Margin="16,0" EmptyView="No hay solicitudes registradas">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Solicitud">
+                    <Border Style="{StaticResource Tarjeta}" Margin="4,6">
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding IdSolicitud, StringFormat='Solicitud #{0}'}" Style="{StaticResource TituloTarjeta}" VerticalOptions="Center" />
+                                <Border Grid.Column="1" BackgroundColor="{Binding Estado, Converter={StaticResource ColorEstado}}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="10,4">
+                                    <Label Text="{Binding Estado}" TextColor="{Binding Estado, Converter={StaticResource ColorTextoEstado}}" FontSize="12" FontAttributes="Bold" />
+                                </Border>
+                            </Grid>
+                            <Label Text="{Binding Tipo, StringFormat='Tipo: {0}'}" FontAttributes="Bold" TextColor="#0284C7" />
+                            <Label Text="{Binding Solicitante.Nombre, StringFormat='Solicita: {0}'}" />
+                            <Label Text="{Binding ActivosNuevos.Count, StringFormat='{0} activo(s) incluidos'}" Style="{StaticResource TextoSecundario}" />
+                            <Label Text="{Binding Motivo}" Style="{StaticResource TextoSecundario}" />
+                            <Label Text="{Binding FechaSolicitud, StringFormat='{0:dd/MM/yyyy HH:mm}'}" Style="{StaticResource TextoMono}" />
+                            <Label Text="{Binding MotivoRechazo, StringFormat='Rechazo: {0}'}" TextColor="#991B1B" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Grid.IsVisible>
+                                    <MultiBinding Converter="{StaticResource TodosVerdaderos}">
+                                        <Binding Path="Estado" Converter="{StaticResource EsPendiente}" />
+                                        <Binding Source="{x:Reference Pagina}" Path="BindingContext.EsJefe" />
+                                    </MultiBinding>
+                                </Grid.IsVisible>
+                                <Button Grid.Column="0" Text="Autorizar" Command="{Binding Source={x:Reference Pagina}, Path=BindingContext.AutorizarCommand}" CommandParameter="{Binding .}" />
+                                <Button Grid.Column="1" Text="Rechazar" Command="{Binding Source={x:Reference Pagina}, Path=BindingContext.RechazarCommand}" CommandParameter="{Binding .}" Style="{StaticResource BotonPeligro}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Grid.Row="1" Text="+" Command="{Binding NuevaSolicitudCommand}" FontSize="28" WidthRequest="58" HeightRequest="58" CornerRadius="29" HorizontalOptions="End" VerticalOptions="End" Margin="0,0,22,22" />
+    </Grid>
+</ContentPage>

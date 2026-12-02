@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Inventarios.Views.Activos.ActivoDetallePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Inventarios.ViewModels"
+    xmlns:converters="clr-namespace:Inventarios.Converters"
+    x:DataType="vm:ActivoDetalleViewModel"
+    Title="Detalle">
+    <ContentPage.Resources>
+        <converters:EstadoColorConverter x:Key="ColorEstado" />
+        <converters:EstadoTextoColorConverter x:Key="ColorTextoEstado" />
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="{Binding Activo.Nombre}" Style="{StaticResource TituloPantalla}" VerticalOptions="Center" />
+                <Border Grid.Column="1" BackgroundColor="{Binding Activo.Estado, Converter={StaticResource ColorEstado}}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="10,4">
+                    <Label Text="{Binding Activo.Estado}" TextColor="{Binding Activo.Estado, Converter={StaticResource ColorTextoEstado}}" FontAttributes="Bold" />
+                </Border>
+            </Grid>
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding Resumen}" Style="{StaticResource TituloTarjeta}" LineBreakMode="WordWrap" />
+                    <Label Text="{Binding Activo.IdActivo, StringFormat='ID: {0}'}" Style="{StaticResource TextoMono}" />
+                    <Label Text="{Binding Activo.Color, StringFormat='Color: {0}'}" />
+                    <Label Text="{Binding Activo.BodegaActual.Nombre, StringFormat='Bodega: {0}'}" />
+                    <Label Text="{Binding Activo.TipoAdquisicion, StringFormat='Adquisición: {0}'}" />
+                    <Label Text="{Binding Activo.FechaDeAdquisicion, StringFormat='Fecha: {0:dd/MM/yyyy}'}" Style="{StaticResource TextoMono}" />
+                    <Label Text="{Binding Depreciacion, StringFormat='Valor restante estimado: {0:P0}'}" Style="{StaticResource TextoSecundario}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}" IsVisible="{Binding EsElectronico}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Datos electrónicos" Style="{StaticResource TituloTarjeta}" />
+                    <Label Text="{Binding Electronico.Marca, StringFormat='Marca: {0}'}" />
+                    <Label Text="{Binding Electronico.Modelo, StringFormat='Modelo: {0}'}" />
+                    <Label Text="{Binding Electronico.NoSerie, StringFormat='Serie: {0}'}" Style="{StaticResource TextoMono}" />
+                    <Label Text="{Binding Electronico.EsFuncional, StringFormat='Funcional: {0}'}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}" IsVisible="{Binding EsEquipoRed}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Datos de red" Style="{StaticResource TituloTarjeta}" />
+                    <Label Text="{Binding EquipoRed.TipoEquipoRed, StringFormat='Equipo: {0}'}" />
+                    <Label Text="{Binding EquipoRed.NoPuertosEthernet, StringFormat='Puertos Ethernet: {0}'}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Tarjeta}" IsVisible="{Binding EsOficina}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Datos de mobiliario" Style="{StaticResource TituloTarjeta}" />
+                    <Label Text="{Binding Oficina.Material, StringFormat='Material: {0}'}" />
+                    <Label Text="{Binding Oficina.Alto, StringFormat='Alto: {0} cm'}" />
+                    <Label Text="{Binding Oficina.Largo, StringFormat='Largo: {0} cm'}" />
+                    <Label Text="{Binding Oficina.Ancho, StringFormat='Ancho: {0} cm'}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Editar" Command="{Binding EditarCommand}" />
+            <Button Text="{Binding TextoAsignarRetirar}" Command="{Binding AsignarRetirarCommand}" IsVisible="{Binding PuedeAsignarRetirar}" Style="{StaticResource BotonSecundario}" />
+            <Button Text="Dar de baja" Command="{Binding DarBajaCommand}" IsVisible="{Binding PuedeDarBaja}" Style="{StaticResource BotonPeligro}" />
+            <Button Text="Eliminar registro" Command="{Binding EliminarCommand}" Style="{StaticResource BotonSecundario}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

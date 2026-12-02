@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Inventarios.Views.Tabs.MovimientosPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Inventarios.Models"
+    xmlns:vm="clr-namespace:Inventarios.ViewModels"
+    xmlns:converters="clr-namespace:Inventarios.Converters"
+    x:DataType="vm:MovimientosViewModel"
+    Title="Movimientos">
+    <ContentPage.Resources>
+        <converters:EstadoColorConverter x:Key="ColorEstado" />
+        <converters:EstadoTextoColorConverter x:Key="ColorTextoEstado" />
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,*">
+        <VerticalStackLayout Padding="20,16" Spacing="10">
+            <Label Text="Bitácora de auditoría" Style="{StaticResource TituloPantalla}" />
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding NombreUsuario}" Style="{StaticResource TituloTarjeta}" />
+                    <Label Text="{Binding RolActual}" Style="{StaticResource TextoSecundario}" />
+                    <Button Text="Cerrar sesión" Command="{Binding CerrarSesionCommand}" Style="{StaticResource BotonPeligro}" Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="{Binding MensajeEstado}" Style="{StaticResource TextoSecundario}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Movimientos}" SelectionMode="None" Margin="16,0" EmptyView="No hay movimientos registrados">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Movimiento">
+                    <Border Style="{StaticResource Tarjeta}" Margin="4,6">
+                        <VerticalStackLayout Spacing="7">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding Activo.Nombre}" Style="{StaticResource TituloTarjeta}" VerticalOptions="Center" />
+                                <Border Grid.Column="1" BackgroundColor="{Binding Tipo, Converter={StaticResource ColorEstado}}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="10,4">
+                                    <Label Text="{Binding Tipo}" TextColor="{Binding Tipo, Converter={StaticResource ColorTextoEstado}}" FontSize="12" FontAttributes="Bold" />
+                                </Border>
+                            </Grid>
+                            <Label Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy HH:mm}'}" Style="{StaticResource TextoMono}" />
+                            <Label Text="{Binding RegistradoPor.NombreUsuario, StringFormat='Registró: {0}'}" Style="{StaticResource TextoSecundario}" />
+                            <Label Text="{Binding AutorizadoPor.NombreUsuario, StringFormat='Autorizó: {0}'}" Style="{StaticResource TextoSecundario}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

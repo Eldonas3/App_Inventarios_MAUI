@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Inventarios.Views.Solicitudes.SolicitudFormPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Inventarios.Models"
+    xmlns:vm="clr-namespace:Inventarios.ViewModels"
+    x:Name="Pagina"
+    x:DataType="vm:SolicitudFormViewModel"
+    Title="Solicitar activos">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Solicitar nuevos activos" Style="{StaticResource TituloPantalla}" />
+            <Label Text="Agrega uno o varios activos que aún no existen en el inventario" Style="{StaticResource TextoSecundario}" />
+
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Datos del activo" Style="{StaticResource TituloTarjeta}" />
+                    <Picker Title="Tipo de activo" ItemsSource="{Binding Tipos}" SelectedItem="{Binding TipoSeleccionado}" HeightRequest="48" />
+                    <Entry Text="{Binding Nombre}" Placeholder="Nombre del activo" HeightRequest="48" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Entry Text="{Binding Color}" Placeholder="Color" HeightRequest="48" />
+                        <Picker Grid.Column="1" ItemsSource="{Binding TiposAdquisicion}" SelectedItem="{Binding TipoAdquisicion}" HeightRequest="48" />
+                    </Grid>
+                    <Label Text="Fecha de adquisición" Style="{StaticResource EtiquetaCampo}" />
+                    <DatePicker Date="{Binding FechaAdquisicion}" HeightRequest="48" />
+                    <Picker Title="Bodega de destino" ItemsSource="{Binding Bodegas}" ItemDisplayBinding="{Binding Nombre}" SelectedItem="{Binding BodegaSeleccionada}" HeightRequest="48" />
+
+                    <VerticalStackLayout IsVisible="{Binding EsElectronico}" Spacing="10">
+                        <Entry Text="{Binding Marca}" Placeholder="Marca" HeightRequest="48" />
+                        <Entry Text="{Binding Modelo}" Placeholder="Modelo" HeightRequest="48" />
+                        <Entry Text="{Binding NoSerie}" Placeholder="Número de serie" HeightRequest="48" />
+                        <HorizontalStackLayout Spacing="10">
+                            <CheckBox IsChecked="{Binding EsFuncional}" />
+                            <Label Text="Es funcional" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout IsVisible="{Binding EsEquipoRed}" Spacing="10">
+                        <Entry Text="{Binding TipoEquipoRed}" Placeholder="Switch, Router, AP..." HeightRequest="48" />
+                        <Entry Text="{Binding NoPuertosEthernet}" Placeholder="Puertos Ethernet" Keyboard="Numeric" HeightRequest="48" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout IsVisible="{Binding EsOficina}" Spacing="10">
+                        <Entry Text="{Binding Material}" Placeholder="Material" HeightRequest="48" />
+                        <Label Text="Dimensiones en centímetros" Style="{StaticResource TextoSecundario}" />
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                            <Entry Text="{Binding Alto}" Placeholder="Alto" Keyboard="Numeric" HeightRequest="48" />
+                            <Entry Grid.Column="1" Text="{Binding Largo}" Placeholder="Largo" Keyboard="Numeric" HeightRequest="48" />
+                            <Entry Grid.Column="2" Text="{Binding Ancho}" Placeholder="Ancho" Keyboard="Numeric" HeightRequest="48" />
+                        </Grid>
+                    </VerticalStackLayout>
+                    <Button Text="Agregar a la solicitud" Command="{Binding AgregarActivoCommand}" Style="{StaticResource BotonSecundario}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding CantidadActivos, StringFormat='Activos incluidos: {0}'}" Style="{StaticResource TituloTarjeta}" />
+            <CollectionView ItemsSource="{Binding ActivosSolicitados}" SelectionMode="None" HeightRequest="200" EmptyView="Todavía no agregas activos">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Activo">
+                        <Border Style="{StaticResource Tarjeta}" Margin="0,4" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Nombre}" Style="{StaticResource TituloTarjeta}" />
+                                    <Label Text="{Binding BodegaActual.Nombre}" Style="{StaticResource TextoSecundario}" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Quitar" Command="{Binding Source={x:Reference Pagina}, Path=BindingContext.QuitarActivoCommand}" CommandParameter="{Binding .}" Style="{StaticResource BotonPeligro}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Editor Text="{Binding Motivo}" Placeholder="Motivo de la solicitud" HeightRequest="72" />
+            <Label Text="{Binding MensajeError}" TextColor="#991B1B" LineBreakMode="WordWrap" />
+            <Button Text="Enviar solicitud" Command="{Binding GuardarCommand}" />
+            <Button Text="Cancelar" Command="{Binding CancelarCommand}" Style="{StaticResource BotonSecundario}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

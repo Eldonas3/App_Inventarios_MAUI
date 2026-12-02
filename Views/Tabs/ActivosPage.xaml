@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Inventarios.Views.Tabs.ActivosPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Inventarios.Models"
+    xmlns:vm="clr-namespace:Inventarios.ViewModels"
+    xmlns:converters="clr-namespace:Inventarios.Converters"
+    x:Name="Pagina"
+    x:DataType="vm:ActivosViewModel"
+    Title="Activos">
+    <ContentPage.Resources>
+        <converters:EstadoColorConverter x:Key="ColorEstado" />
+        <converters:EstadoTextoColorConverter x:Key="ColorTextoEstado" />
+        <converters:ActivoTarjetaConverter x:Key="TarjetaActivo" />
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,*">
+        <VerticalStackLayout Grid.Row="0" Padding="20,16" Spacing="10">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Label Text="Inventario" Style="{StaticResource TituloPantalla}" VerticalOptions="Center" />
+                <Label Text="{Binding TotalGeneral, StringFormat='{0} activos'}" Style="{StaticResource TextoSecundario}" VerticalOptions="Center" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <SearchBar Grid.Column="0" Text="{Binding TextoBusqueda}" Placeholder="Nombre, marca o número de serie" SearchCommand="{Binding BuscarCommand}" HeightRequest="48" />
+                <Button Grid.Column="1" Text="Serie" Command="{Binding EscanearCommand}" Style="{StaticResource BotonSecundario}" WidthRequest="72" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Picker Grid.Column="0" ItemsSource="{Binding Tipos}" SelectedItem="{Binding TipoSeleccionado}" Title="Tipo" HeightRequest="48" />
+                <Picker Grid.Column="1" ItemsSource="{Binding Estados}" SelectedItem="{Binding EstadoSeleccionado}" Title="Estado" HeightRequest="48" />
+            </Grid>
+            <ProgressBar Progress="{Binding Progreso}" IsVisible="{Binding IsBusy}" HeightRequest="6" />
+            <Button Text="Cancelar carga" Command="{Binding CancelarCargaCommand}" IsVisible="{Binding IsBusy}" Style="{StaticResource BotonSecundario}" />
+            <Label Text="{Binding MensajeEstado}" Style="{StaticResource TextoSecundario}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Activos}" SelectionMode="None" Margin="16,0" EmptyView="No hay activos que coincidan con los filtros">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Activo">
+                    <Border Style="{StaticResource Tarjeta}" Margin="4,6" Padding="14">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={x:Reference Pagina}, Path=BindingContext.VerDetalleCommand}" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="44,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+                            <Border Grid.RowSpan="2" WidthRequest="44" HeightRequest="44" BackgroundColor="#E0E7FF" StrokeShape="RoundRectangle 10" VerticalOptions="Start">
+                                <Label Text="{Binding ., Converter={StaticResource TarjetaActivo}, ConverterParameter=Tipo}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="11" FontAttributes="Bold" TextColor="#1E3A8A" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding Nombre}" Style="{StaticResource TituloTarjeta}" />
+                                <Label Text="{Binding ., Converter={StaticResource TarjetaActivo}, ConverterParameter=Marca}" Style="{StaticResource TextoSecundario}" />
+                            </VerticalStackLayout>
+                            <Border Grid.Column="2" BackgroundColor="{Binding Estado, Converter={StaticResource ColorEstado}}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="10,4" VerticalOptions="Start">
+                                <Label Text="{Binding Estado}" TextColor="{Binding Estado, Converter={StaticResource ColorTextoEstado}}" FontSize="12" FontAttributes="Bold" />
+                            </Border>
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding ., Converter={StaticResource TarjetaActivo}, ConverterParameter=Serie}" Style="{StaticResource TextoMono}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1" Text="+" Command="{Binding NuevoActivoCommand}" FontSize="28" WidthRequest="58" HeightRequest="58" CornerRadius="29" HorizontalOptions="End" VerticalOptions="End" Margin="0,0,22,22" />
+    </Grid>
+</ContentPage>

@@ -1,16 +1,24 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Inventarios.Views.Auth;
 
 namespace Inventarios;
 
 public partial class App : Application
 {
-	public App()
-	{
-		InitializeComponent();
-	}
+    private readonly LoginPage _loginPage;
 
-	protected override Window CreateWindow(IActivationState? activationState)
-	{
-		return new Window(new AppShell());
-	}
+    public App(LoginPage loginPage)
+    {
+        InitializeComponent();
+        _loginPage = loginPage;
+    }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        Window ventana = new(_loginPage);
+#if WINDOWS
+        ventana.Width = 430;
+        ventana.Height = 780;
+#endif
+        return ventana;
+    }
 }

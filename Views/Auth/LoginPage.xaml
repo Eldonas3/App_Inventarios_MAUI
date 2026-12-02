@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Inventarios.Views.Auth.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Inventarios.ViewModels"
+    x:DataType="vm:LoginViewModel"
+    Title="Inicio de sesión"
+    BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="32"
+            Spacing="18"
+            MaximumWidthRequest="440"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+
+            <Label
+                Text="INVENTARIOS"
+                FontAttributes="Bold"
+                FontSize="28"
+                TextColor="#0F172A"
+                HorizontalTextAlignment="Center" />
+            <Label
+                Text="Acceso al sistema de gestión"
+                FontSize="14"
+                TextColor="#64748B"
+                HorizontalTextAlignment="Center"
+                Margin="0,-12,0,18" />
+
+            <Label Text="Usuario" FontAttributes="Bold" TextColor="#0F172A" />
+            <Entry
+                Text="{Binding NombreUsuario}"
+                Placeholder="Nombre de usuario"
+                Keyboard="Text"
+                ReturnType="Next"
+                TextColor="Black"
+                PlaceholderColor="#64748B"
+                BackgroundColor="White"
+                HeightRequest="48" />
+
+            <Label Text="Contraseña" FontAttributes="Bold" TextColor="#0F172A" />
+            <Entry
+                Text="{Binding Contrasena}"
+                Placeholder="Contraseña"
+                IsPassword="True"
+                ReturnType="Go"
+                TextColor="Black"
+                PlaceholderColor="#64748B"
+                BackgroundColor="White"
+                HeightRequest="48" />
+
+            <Label
+                Text="{Binding MensajeError}"
+                IsVisible="{Binding TieneError}"
+                FontSize="13"
+                TextColor="#991B1B"
+                HorizontalTextAlignment="Center" />
+
+            <Button
+                Text="Iniciar sesión"
+                Command="{Binding IniciarSesionCommand}"
+                BackgroundColor="#1E3A8A"
+                TextColor="White"
+                FontAttributes="Bold"
+                HeightRequest="48"
+                CornerRadius="8" />
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="#0284C7" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Inventarios.Views.Tabs.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Inventarios.ViewModels"
+    x:DataType="vm:DashboardViewModel"
+    Title="Inicio">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Resumen del inventario" Style="{StaticResource TituloPantalla}" />
+                <Label Text="{Binding NombreUsuario}" Style="{StaticResource TextoSecundario}" />
+                <Label Text="{Binding RolActual}" Style="{StaticResource TextoSecundario}" />
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Border Grid.Column="0" Style="{StaticResource TarjetaKpi}">
+                    <VerticalStackLayout>
+                        <Label Text="DISPONIBLES" Style="{StaticResource EtiquetaKpi}" />
+                        <Label Text="{Binding Disponibles}" Style="{StaticResource NumeroKpi}" TextColor="#065F46" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource TarjetaKpi}">
+                    <VerticalStackLayout>
+                        <Label Text="ASIGNADOS" Style="{StaticResource EtiquetaKpi}" />
+                        <Label Text="{Binding Asignados}" Style="{StaticResource NumeroKpi}" TextColor="#92400E" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource TarjetaKpi}">
+                    <VerticalStackLayout>
+                        <Label Text="BAJAS" Style="{StaticResource EtiquetaKpi}" />
+                        <Label Text="{Binding Bajas}" Style="{StaticResource NumeroKpi}" TextColor="#991B1B" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource TarjetaKpi}">
+                    <VerticalStackLayout>
+                        <Label Text="SOLICITUDES" Style="{StaticResource EtiquetaKpi}" />
+                        <Label Text="{Binding SolicitudesPendientes}" Style="{StaticResource NumeroKpi}" TextColor="#1E3A8A" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Accesos rápidos" Style="{StaticResource TituloTarjeta}" />
+                    <Button Text="Consultar activos" Command="{Binding AbrirActivosCommand}" />
+                    <Button Text="Revisar solicitudes" Command="{Binding AbrirSolicitudesCommand}" Style="{StaticResource BotonSecundario}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Actualizar resumen" Command="{Binding CargarCommand}" Style="{StaticResource BotonSecundario}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
